@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inkwell — A Blog Platform</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <span class="logo">IW</span>
+        <h1>Inkwell</h1>
+      </div>
+      <nav class="nav">
+        <span id="navUser" class="nav-user hidden"></span>
+        <button id="btnNewPost" class="btn btn-primary hidden">New Post</button>
+        <button id="btnLogout" class="btn btn-ghost hidden">Logout</button>
+        <button id="btnLogin" class="btn btn-ghost">Login</button>
+        <button id="btnRegister" class="btn btn-primary">Register</button>
+      </nav>
+    </header>
+
+    <main id="app"></main>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <template id="tmpl-list">
+      <section class="container">
+        <div class="list-header">
+          <h2>Latest posts</h2>
+          <span class="muted" id="postCount"></span>
+        </div>
+        <ul id="postList" class="post-list"></ul>
+        <p id="emptyState" class="empty hidden">No posts yet. Be the first to write one!</p>
+      </section>
+    </template>
+
+    <template id="tmpl-post-item">
+      <li class="post-card">
+        <h3 class="post-title"></h3>
+        <p class="post-meta"></p>
+        <p class="post-excerpt"></p>
+        <div class="post-actions">
+          <button class="btn btn-link btn-open">Read &amp; comment →</button>
+        </div>
+      </li>
+    </template>
+
+    <template id="tmpl-post">
+      <section class="container post-detail">
+        <button class="btn btn-link btn-back">← Back to posts</button>
+        <article class="post-full">
+          <h2 class="post-full-title"></h2>
+          <p class="post-meta-full"></p>
+          <div class="post-body"></div>
+          <div class="post-owner-actions hidden" id="ownerActions">
+            <button class="btn btn-ghost" id="btnEditPost">Edit</button>
+            <button class="btn btn-danger" id="btnDeletePost">Delete</button>
+          </div>
+        </article>
+
+        <section class="comments">
+          <h3>Comments (<span id="commentCount">0</span>)</h3>
+          <form id="commentForm" class="comment-form hidden">
+            <textarea id="commentInput" rows="3" maxlength="2000" placeholder="Write a comment..." required></textarea>
+            <div class="form-actions">
+              <span class="muted" id="commentCounter">0 / 2000</span>
+              <button type="submit" class="btn btn-primary">Post comment</button>
+            </div>
+          </form>
+          <p id="commentLoginPrompt" class="muted hidden">
+            <a href="#" id="commentLoginLink">Log in</a> to join the discussion.
+          </p>
+          <ul id="commentList" class="comment-list"></ul>
+          <p id="commentsEmpty" class="empty hidden">No comments yet.</p>
+        </section>
+      </section>
+    </template>
+
+    <template id="tmpl-comment-item">
+      <li class="comment">
+        <div class="comment-header">
+          <strong class="comment-author"></strong>
+          <span class="comment-time"></span>
+        </div>
+        <p class="comment-content"></p>
+        <div class="comment-owner-actions hidden">
+          <button class="btn btn-link btn-edit-comment">Edit</button>
+          <button class="btn btn-link btn-delete-comment">Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <template id="tmpl-form">
+      <section class="container form-page">
+        <h2 id="formTitle"></h2>
+        <form id="postForm" class="stacked-form">
+          <label>
+            <span>Title</span>
+            <input id="postTitle" type="text" maxlength="200" required />
+          </label>
+          <label>
+            <span>Content</span>
+            <textarea id="postContent" rows="12" maxlength="20000" required></textarea>
+            <span class="muted" id="contentCounter">0 / 20000</span>
+          </label>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost btn-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="submitPostBtn">Publish</button>
+          </div>
+        </form>
+      </section>
+    </template>
+
+    <template id="tmpl-auth">
+      <section class="container auth-page">
+        <h2 id="authTitle">Login</h2>
+        <form id="authForm" class="stacked-form">
+          <label id="authUsernameLabel" class="hidden">
+            <span>Username</span>
+            <input id="authUsername" type="text" maxlength="20" autocomplete="username" />
+          </label>
+          <label>
+            <span id="authIdentifierLabel">Username or email</span>
+            <input id="authIdentifier" type="text" autocomplete="username" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="authPassword" type="password" minlength="6" autocomplete="current-password" required />
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="authSubmitBtn">Login</button>
+          </div>
+          <p class="muted" id="authSwitch"></p>
+        </form>
+      </section>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
